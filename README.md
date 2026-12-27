@@ -1,84 +1,120 @@
 <div align="center">
 
-# BAR
+<img src="docs/bar-banner.svg" alt="Bar — an interactive island for Android" width="100%" />
 
-**A smarter edge for everyday Android.**
+<p><strong>Make the edge of your screen more useful.</strong></p>
+<p>A customizable native Android overlay for quick controls, everyday utilities, and live device information.</p>
 
-Floating utility island | Native Kotlin | Device utilities
+[![Version](https://img.shields.io/badge/v1.6.0-0E1727?style=for-the-badge)](#verification)
+![Android](https://img.shields.io/badge/Android%208%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+[![Tests](https://img.shields.io/badge/105%20tests-passed-22C55E?style=for-the-badge)](#verification)
 
-![Version](https://img.shields.io/badge/version-1.6.0-222222?style=flat-square)
-![Android](https://img.shields.io/badge/Android-8.0%2B-34A853?style=flat-square&logo=android&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-native-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
-![Tests](https://img.shields.io/badge/Lite%20tests-105%20passed-34A853?style=flat-square)
+[Overview](#overview) · [Gallery](#gallery) · [Architecture](#architecture) · [Installation](#installation) · [Licensing](#licensing)
 
 </div>
 
+---
+
 ## Overview
 
-Bar Classic is the feature-rich Android utility overlay, with a compact floating interface and quick access to everyday device actions. This private v1.6.0 source snapshot preserves the existing Bar implementation and incorporates Bar-specific additions and branding. It includes portions adapted from the MIT-licensed Tepi project; the original copyright and permission notice are retained in full.
+Bar Classic brings quick access to useful information and actions into a compact floating island. The v1.6.0 Android interface combines a customizable animated face, media controls, smart sidebar, and everyday utilities with granular settings for gestures, visibility and privacy.
 
-## Features
+This repository contains Bar's latest feature-rich implementation and Bar-specific additions. It includes portions adapted from the MIT-licensed Tepi project; the original copyright and permission notice remain included.
 
-| Area | Included in the source |
+## Gallery
+
+<div align="center">
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/screenshots/island-demo.png" width="305" alt="Bar's built-in gesture demo with expanded home panel and focus shortcut"><br><strong>01 · Interactive island</strong><br><sub>Gesture practice and quick access to the home panel.</sub></td>
+<td width="50%" align="center"><img src="docs/screenshots/appearance.png" width="305" alt="Bar appearance settings with collapsed and expanded island previews"><br><strong>02 · Appearance</strong><br><sub>Choose your shape, theme, and material.</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="docs/screenshots/eyes.png" width="305" alt="Live animated eye calibration settings in Bar"><br><strong>03 · Eye calibration</strong><br><sub>Customize the animation, color, scale and positioning.</sub></td>
+<td width="50%" align="center"><img src="docs/screenshots/sidebar.png" width="305" alt="Smart sidebar and app dock settings"><br><strong>04 · Smart sidebar</strong><br><sub>Set the side, reach, color and grid dimensions.</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="docs/screenshots/music.png" width="305" alt="Music controls and lyrics settings"><br><strong>05 · Media & lyrics</strong><br><sub>Media behavior, animated eyes and optional lyric lookup.</sub></td>
+<td width="50%" align="center"><img src="docs/screenshots/privacy.png" width="305" alt="Automation, notification privacy and quiet-hours settings"><br><strong>06 · Privacy & automation</strong><br><sub>Control notification content and quiet schedules.</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="docs/screenshots/simulator.png" width="305" alt="Bar built-in simulator with notification, charging and call events"><br><strong>07 · Event simulator</strong><br><sub>Preview supported events without enabling permissions.</sub></td>
+<td width="50%" align="center"><img src="docs/screenshots/tabs.png" width="305" alt="Current eight configurable Bar tabs and gesture settings"><br><strong>08 · Tabs & gestures</strong><br><sub>Arrange the current tabs and configure interactions.</sub></td>
+</tr>
+</table>
+
+<sub>Actual v1.6.0 Lite Android UI rendered with the project's Robolectric native-graphics tests on API 34 (390×844 px, Indonesian locale). The island image is Bar's own gesture-training demo. Screenshots use isolated test data, not a physical handset or live account.</sub>
+
+</div>
+
+## Feature highlights
+
+| | Capability |
 | --- | --- |
-| **Floating island** | Adjustable appearance, camera/center positioning, animated eyes, overlays and gestures. |
-| **Media and device** | Media controls, online/lock-screen lyrics options, live activity cards, battery/charging signals and FPS display. |
-| **Bar Hub & sidebar** | Resizable side handle, app dock, snippets, notification history, voice memos, sleep timer and flashlight shortcuts. |
-| **Productivity** | Countdown, stopwatch, focus, notes, shelf, prayer schedule, hydration and break reminders. |
-| **Automation & privacy** | Notification/app filters, optional OTP visibility, quiet hours, profiles, pocket mode, Bluetooth awareness and charging-limit alerts. |
-| **Connectivity & settings** | Local desktop pairing, settings search and backup. |
+| **Interactive island** | Collapsed and expanded modes, animated eyes, camera/center positioning and gestures. |
+| **Media and live signals** | Media playback controls, optional lyrics, notification display, battery and charging indicators. |
+| **Smart sidebar & Bar Hub** | App dock, quick tools, snippets, voice memos, sleep timer and notification history. |
+| **Everyday tools** | Timer, focus, notes, shelf, prayer and wellness reminders. |
+| **Privacy and appearance** | Adjustable notification visibility, quiet schedules, profiles, colors, layout and positioning. |
 
-The active island has eight tabs: Home, Music, Shelf, Quick, Timer, Prayer, Notes and Bar Hub. The home screen exposes 17 settings entries. Features depend on Android permissions, device capabilities and configured integrations. These are source-level findings, not a claim of physical-device or live-service testing.
-
-**Retired features:** Bara, voice-command assistant, digital-assistant role and cloud AI chat are not active in v1.6.0. Some obsolete assistant strings, walkthrough text and an unused local command parser remain in the source; they are not supported features. The Agenda tab was also removed from the current interface. Legacy account/calendar code remains but is not presented as a supported feature. Voice memo recording is a separate utility.
+The eight current island tabs are **Home, Music, Shelf, Quick, Timer, Prayer, Notes and Bar Hub**. Features depend on permissions and available device capabilities. Removed tabs and legacy integrations are not part of the advertised feature set.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    UI["Bar Android interface"] --> Overlay["Floating bar & gesture controls"]
-    UI --> Hub["Local utilities"]
-    Overlay --> Signals["Android notifications, media & battery"]
-    UI --> Settings["Local preferences"]
-    Hub --> Adapters["Desktop pairing"]
+    A["Android APIs"] --> B["Device signals"]
+    B --> C["Bar overlay"]
+    C --> D["Island / sidebar"]
+    E["Settings UI"] --> F["Local preferences"]
+    F --> C
+    D --> G["Local utilities"]
 ```
 
-| Variant | Purpose |
+| Layer | Implementation |
 | --- | --- |
-| Lite | Compact Android application |
-| Full | Adds on-device translation via Google ML Kit |
-| Trial | Testing build with a separate application ID and debug signer |
+| UI | Native Android views, Kotlin, Canvas-based rendering |
+| System integration | Notification listener, media session APIs and Android overlay permissions |
+| Configuration | Local preferences, privacy and gesture settings |
+| Verification | Gradle, JUnit and Robolectric native graphics |
 
-## Getting started
+## Installation
 
-Android SDK 36, JDK 17 or 21, Gradle 8.14.3.
+### Requirements
+
+- Android SDK 36 (minimum supported device API 26)
+- JDK 17 or 21, Gradle 8.14.3 (wrapper included)
 
 ```powershell
 git clone https://github.com/kenzyel/bar.git
 cd bar
-.\gradlew.bat :app:assembleLiteTrial :app:testLiteDebugUnitTest
+.\gradlew.bat :app:assembleLiteTrial
+.\gradlew.bat :app:testLiteDebugUnitTest
 ```
 
-Trial APK: `app/build/outputs/apk/lite/trial/app-lite-trial.apk`.
+The debug-signed Lite Trial APK is output at `app/build/outputs/apk/lite/trial/app-lite-trial.apk`.
 
-Do not overwrite existing installations or use a release signing key without checking update compatibility. The namespace change affects component identity and may require permissions to be granted again; legacy internal protocol identifiers, preference keys, backup format and third-party endpoints are deliberately preserved where needed for compatibility. The original upstream automatic-update feed remains disabled.
+The trial build has a separate application ID. Check signing and update compatibility before installing it over any existing trial installation. The app requires the appropriate overlay and notification access for device-specific features; permissions are chosen by the user.
 
-## Validation
+## Verification
 
 | Check | Result |
 | --- | --- |
-| Lite Trial APK | Built; signature verified |
-| Lite unit tests | 105 passed, 0 failed or skipped |
-| Original MIT notice in APK | Verified byte-for-byte |
-| Full build and complete lint | Not completed: uncached ML Kit / AndroidX dependencies |
-| Physical Android device | Not tested for this snapshot |
+| Lite Trial build | ✅ Successful; APK signature verified |
+| Lite unit test suite | ✅ 105 passed, 0 failures or skips |
+| Native UI visual test rerun | ✅ 3 visual tests passed |
+| Original MIT notice in APK | ✅ Byte-for-byte verified |
+| Full build and complete lint | ⏳ Uncached ML Kit / AndroidX dependencies |
+| Physical device behavior | ⏳ Not verified in this snapshot |
 
-Only the latest source is tracked. Old Git metadata, APKs, build output, signing keys, local SDK configuration, private data and historical documentation are excluded. Current-version device screenshots are not included until the APK can be tested on a device.
+This repository tracks source and documentation only. APKs, build output, keys, local SDK settings, private data and older project versions are excluded.
 
-## Licensing and attribution
+## Licensing
 
-Bar-specific contributions are covered by the proposed [private license draft](LICENSE), pending owner review. This does not change the rights or permissions for the portions derived from Tepi. The original MIT copyright and permission notice is reproduced in [LICENSES/TEPI-MIT.txt](LICENSES/TEPI-MIT.txt), in the app's About screen, and as an APK asset. Third-party libraries remain under their respective licenses.
+Bar-specific contributions are covered by the proposed [private license draft](LICENSE), for owner review. Portions adapted from Tepi remain governed by the original MIT license. See the complete [third-party license notice](LICENSES/TEPI-MIT.txt), also bundled in the app's assets. Dependencies remain under their respective licenses.
 
----
-
-<div align="center"><sub>Bar Classic · Muhammad Fadel · v1.6.0</sub></div>
+<div align="center">
+<sub>BAR · Muhammad Fadel · Android · v1.6.0</sub>
+</div>

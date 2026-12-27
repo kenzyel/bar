@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="Bar Classic, an interactive island for Android">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#070e1a"/><stop offset=".62" stop-color="#101e33"/><stop offset="1" stop-color="#0c2d47"/></linearGradient><linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#90defb"/></linearGradient><radialGradient id="glow"><stop stop-color="#38bdf8" stop-opacity=".19"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="1280" height="340" rx="28" fill="url(#bg)"/>
+<circle cx="1060" cy="160" r="310" fill="url(#glow)"/><path d="M890 340 Q1010 240 1280 275 M750 340 Q985 155 1280 220" fill="none" stroke="#38bdf8" stroke-opacity=".09" stroke-width="2"/>
+<g fill="none" stroke="#c1e8ff" stroke-opacity=".09"><path d="M744 0V340M804 0V340M864 0V340M924 0V340M984 0V340M1044 0V340M1104 0V340M1164 0V340M1224 0V340"/><path d="M740 60H1280M740 120H1280M740 180H1280M740 240H1280M740 300H1280"/></g>
+<rect x="75" y="58" width="157" height="35" rx="17.5" fill="#152f45" stroke="#38bdf8" stroke-opacity=".4"/><text x="153.5" y="81" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700" letter-spacing="2" font-family="Segoe UI, Arial, sans-serif">ANDROID / 1.6.0</text>
+<text x="69" y="190" fill="#f5f9ff" font-size="104" font-weight="800" letter-spacing="-6" font-family="Segoe UI, Arial, sans-serif">BAR</text><rect x="77" y="212" width="90" height="4" rx="2" fill="url(#line)"/>
+<text x="77" y="249" fill="#d9e7f4" font-size="26" font-weight="500" font-family="Segoe UI, Arial, sans-serif">A smarter edge.</text>
+<text x="77" y="286" fill="#91a7bd" font-size="17" font-family="Segoe UI, Arial, sans-serif">Island overlay · Smart sidebar · Device utilities</text>
+<g transform="translate(805,-32) scale(3.6)">
+<path fill="#080F1B" d="M34,40h40a14,14 0,0 1,0 28h-40a14,14 0,0 1,0 -28z" stroke="#38bdf8" stroke-opacity=".28" stroke-width=".5"/>
+<path fill="#213347" d="M54,54m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0"/><path fill="#030915" d="M54,54m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0"/>
+<path fill="#F3F8FF" d="M34,49h4a5,5 0,0 1,0 10h-4a5,5 0,0 1,0 -10zM70,49h4a5,5 0,0 1,0 10h-4a5,5 0,0 1,0 -10z"/><path fill="#38BDF8" d="M37,54m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0M73,54m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0"/><path fill="#06090F" d="M37,54m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0M73,54m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0"/>
+</g>
+<text x="999" y="253" text-anchor="middle" fill="#7895ad" font-size="14" letter-spacing="1.7" font-family="Segoe UI, Arial, sans-serif">NATIVE KOTLIN · BAR CLASSIC</text>
+</svg>
