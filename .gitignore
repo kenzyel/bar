@@ -1,0 +1,23 @@
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.jks
+*.keystore
+*.apk
+*.apk.idsig
+
+# Local data and credentials
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+*.db
+*.sqlite
+*.log
+.idea/
+APK-Uji/
+*.aab
+*.idsig
