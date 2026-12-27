@@ -4,7 +4,7 @@
 
 **A smarter edge for everyday Android.**
 
-Floating utility island · Native Kotlin · AI-assisted tools
+Floating utility island | Native Kotlin | Device utilities
 
 ![Version](https://img.shields.io/badge/version-1.6.0-222222?style=flat-square)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-34A853?style=flat-square&logo=android&logoColor=white)
@@ -21,24 +21,26 @@ Bar Classic is the feature-rich Android utility overlay, with a compact floating
 
 | Area | Included in the source |
 | --- | --- |
-| **Floating island** | Custom appearance and positioning, animated eyes, overlay controls and status indicators. |
-| **Media and device** | Music controls, lyrics integration, live activity indicators, charging and battery information. |
-| **Bar Hub** | Timer, focus, notes, shelf, app dock, shortcuts and side gestures. |
-| **Bara** | Local commands, voice entry, optional external AI-provider integrations. |
-| **Automation & privacy** | Preferences, notification filters, quiet time, profiles and device permissions. |
-| **Connectivity** | Desktop pairing and optional calendar integration. |
+| **Floating island** | Adjustable appearance, camera/center positioning, animated eyes, overlays and gestures. |
+| **Media and device** | Media controls, online/lock-screen lyrics options, live activity cards, battery/charging signals and FPS display. |
+| **Bar Hub & sidebar** | Resizable side handle, app dock, snippets, notification history, voice memos, sleep timer and flashlight shortcuts. |
+| **Productivity** | Countdown, stopwatch, focus, notes, shelf, prayer schedule, hydration and break reminders. |
+| **Automation & privacy** | Notification/app filters, optional OTP visibility, quiet hours, profiles, pocket mode, Bluetooth awareness and charging-limit alerts. |
+| **Connectivity & settings** | Local desktop pairing, optional calendar, Kulia, Todoist and Notion setup; settings search and backup. |
 
-These are implemented features in the existing source, not a claim of physical-device or live-service testing.
+The active island has eight tabs: Home, Music, Shelf, Quick, Timer, Prayer, Notes and Bar Hub. The home screen exposes 17 settings entries; Accounts and About are additionally reachable from settings search. Features depend on Android permissions, device capabilities and configured integrations. These are source-level findings, not a claim of physical-device or live-service testing.
+
+**Retired features:** Bara, voice-command assistant, digital-assistant role and cloud AI chat are not active in v1.6.0. Some obsolete assistant strings, walkthrough text and an unused local command parser remain in the source; they are not supported features. Voice memo recording is a separate utility.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
     UI["Bar Android interface"] --> Overlay["Floating bar & gesture controls"]
-    UI --> Hub["Local utilities / Bara"]
+    UI --> Hub["Local utilities"]
     Overlay --> Signals["Android notifications, media & battery"]
     UI --> Settings["Local preferences"]
-    Hub --> Adapters["Optional provider / desktop / calendar adapters"]
+    Hub --> Adapters["Desktop / calendar integration adapters"]
 ```
 
 | Variant | Purpose |
