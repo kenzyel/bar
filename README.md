@@ -26,11 +26,11 @@ Bar Classic is the feature-rich Android utility overlay, with a compact floating
 | **Bar Hub & sidebar** | Resizable side handle, app dock, snippets, notification history, voice memos, sleep timer and flashlight shortcuts. |
 | **Productivity** | Countdown, stopwatch, focus, notes, shelf, prayer schedule, hydration and break reminders. |
 | **Automation & privacy** | Notification/app filters, optional OTP visibility, quiet hours, profiles, pocket mode, Bluetooth awareness and charging-limit alerts. |
-| **Connectivity & settings** | Local desktop pairing, optional calendar, Kulia, Todoist and Notion setup; settings search and backup. |
+| **Connectivity & settings** | Local desktop pairing, settings search and backup. |
 
-The active island has eight tabs: Home, Music, Shelf, Quick, Timer, Prayer, Notes and Bar Hub. The home screen exposes 17 settings entries; Accounts and About are additionally reachable from settings search. Features depend on Android permissions, device capabilities and configured integrations. These are source-level findings, not a claim of physical-device or live-service testing.
+The active island has eight tabs: Home, Music, Shelf, Quick, Timer, Prayer, Notes and Bar Hub. The home screen exposes 17 settings entries. Features depend on Android permissions, device capabilities and configured integrations. These are source-level findings, not a claim of physical-device or live-service testing.
 
-**Retired features:** Bara, voice-command assistant, digital-assistant role and cloud AI chat are not active in v1.6.0. Some obsolete assistant strings, walkthrough text and an unused local command parser remain in the source; they are not supported features. Voice memo recording is a separate utility.
+**Retired features:** Bara, voice-command assistant, digital-assistant role and cloud AI chat are not active in v1.6.0. Some obsolete assistant strings, walkthrough text and an unused local command parser remain in the source; they are not supported features. The Agenda tab was also removed from the current interface. Legacy account/calendar code remains but is not presented as a supported feature. Voice memo recording is a separate utility.
 
 ## Architecture
 
@@ -40,7 +40,7 @@ flowchart LR
     UI --> Hub["Local utilities"]
     Overlay --> Signals["Android notifications, media & battery"]
     UI --> Settings["Local preferences"]
-    Hub --> Adapters["Desktop / calendar integration adapters"]
+    Hub --> Adapters["Desktop pairing"]
 ```
 
 | Variant | Purpose |
